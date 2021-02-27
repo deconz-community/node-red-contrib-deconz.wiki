@@ -111,6 +111,8 @@ The value can be anything supported by [Date.parse](https://www.w3schools.com/js
 
 Note : the `convertTo` `date` will use the method Date.parse on both sides.
 
+The comparaison is done in the order `ctmax > 65000`.
+
 ```json
 {
     "match":{
