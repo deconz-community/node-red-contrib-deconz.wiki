@@ -94,13 +94,13 @@ If booth settings set, he need to match all.
 The value can be anything supported by [Date.parse](https://www.w3schools.com/jsref/jsref_parse.asp).
 ```json
 {
-   "match":{
-      "lastseen":{
-         "type":"date",
-         "after":"2021-02-27T18:30Z",
-         "before":"2021-02-27T19:30Z"
-      }
-   }
+    "match":{
+        "lastseen":{
+            "type":"date",
+            "after":"2021-02-27T18:30Z",
+            "before":"2021-02-27T19:30Z"
+        }
+    }
 }
 ```
 #### Numeric compare
@@ -113,13 +113,13 @@ If booth settings set, he need to match all.
 The value can be anything supported by [Date.parse](https://www.w3schools.com/jsref/jsref_parse.asp).
 ```json
 {
-   "match":{
-      "ctmax":{
-         "type":"number",
-         "operator":">",
-         "value":65000
-      }
-   }
+    "match":{
+        "ctmax":{
+            "type":"number",
+            "operator":">",
+            "value":65000
+        }
+    }
 }
 ```
 
@@ -131,12 +131,12 @@ The regex will be compared to the device value with [match](https://www.w3school
 
 ```json
 {
-   "match":{
-      "lastseen":{
-         "type":"regex",
-         "regex":"(.*)bulb E27(.*)",
-         "flag": "g"
-      }
-   }
+    "match":{
+        "lastseen":{
+            "type":"regex",
+            "regex":"(.*)bulb E27(.*)",
+            "flag":"g"
+        }
+    }
 }
 ```
