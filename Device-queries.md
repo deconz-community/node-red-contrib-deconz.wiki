@@ -105,6 +105,7 @@ The value can be anything supported by [Date.parse](https://www.w3schools.com/js
 ```
 #### Simple compare
 
+* `convertTo` a value type to convert the value, can be `boolean`, `number`, `bigint`, `string`. By default the value is not converted.
 * `operator` the operator, can be  `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`.
 * `value` A value to compare to.
 
@@ -112,7 +113,8 @@ The value can be anything supported by [Date.parse](https://www.w3schools.com/js
 {
     "match":{
         "ctmax":{
-            "type":"number",
+            "type":"compare",
+            "convertTo": "number",
             "operator":">",
             "value":65000
         }
