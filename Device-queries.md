@@ -113,6 +113,8 @@ Note : the `convertTo` `date` will use the method Date.parse on both sides.
 
 Note : the `convertTo` `version` will use the method [node-version-compare](https://www.npmjs.com/package/node-version-compare) on both sides.
 
+Note : Try avoiding the operator `==` and `!=` because this may cause unexpected [type coercion](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness).
+
 The comparaison is done in the order `ctmax > 65000`.
 
 ```json
