@@ -139,7 +139,7 @@ The regex will be compared to the device value with [match](https://www.w3school
 ```json
 {
     "match":{
-        "lastseen":{
+        "modelid":{
             "type":"regex",
             "regex":"(.*)bulb E27(.*)",
             "flag":"g"
