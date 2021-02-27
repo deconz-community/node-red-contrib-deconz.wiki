@@ -108,7 +108,9 @@ The value can be anything supported by [Date.parse](https://www.w3schools.com/js
 * `convertTo` a value type to convert the value, can be `boolean`, `number`, `bigint`, `string`, `date`. By default the value is not converted.
 * `operator` the operator, can be  `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`.
 * `value` A value to compare to.
+
 Note : the `convertTo` `date` will use the method Date.parse on both sides.
+
 ```json
 {
     "match":{
