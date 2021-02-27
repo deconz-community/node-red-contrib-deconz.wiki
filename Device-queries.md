@@ -103,14 +103,11 @@ The value can be anything supported by [Date.parse](https://www.w3schools.com/js
     }
 }
 ```
-#### Numeric compare
+#### Simple compare
 
-* `operator` the operator, can be `==`, `!=`, `>`, `>=`, `<`, `<=`.
-* `value` A numeric value to compare to.
+* `operator` the operator, can be  `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`.
+* `value` A value to compare to.
 
-If booth settings set, he need to match all.
-
-The value can be anything supported by [Date.parse](https://www.w3schools.com/jsref/jsref_parse.asp).
 ```json
 {
     "match":{
