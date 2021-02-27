@@ -86,8 +86,8 @@ This will result to `(hascolor === true && colorcapabilities === 0)||(type === "
 
 #### Date compares
 One of the options can be omitted.
-* `after` the device value should be after the date set.
-* `before` the device value should be before the date set.
+* `after` the device value should be after or equal to the date set.
+* `before` the device value should be before or equal to the date set.
 
 If booth settings set, he need to match all.
 
@@ -105,10 +105,10 @@ The value can be anything supported by [Date.parse](https://www.w3schools.com/js
 ```
 #### Simple compare
 
-* `convertTo` a value type to convert the value, can be `boolean`, `number`, `bigint`, `string`. By default the value is not converted.
+* `convertTo` a value type to convert the value, can be `boolean`, `number`, `bigint`, `string`, `date`. By default the value is not converted.
 * `operator` the operator, can be  `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`.
 * `value` A value to compare to.
-
+Note : the `convertTo` `date` will use the method Date.parse on both sides.
 ```json
 {
     "match":{
