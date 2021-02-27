@@ -105,11 +105,13 @@ The value can be anything supported by [Date.parse](https://www.w3schools.com/js
 ```
 #### Simple compare
 
-* `convertTo` a value type to convert the value, can be `boolean`, `number`, `bigint`, `string`, `date`. By default the value is not converted.
+* `convertTo` a value type to convert the value, can be `boolean`, `number`, `bigint`, `string`, `date`, `version`. By default the value is not converted.
 * `operator` the operator, can be  `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`.
 * `value` A value to compare to.
 
 Note : the `convertTo` `date` will use the method Date.parse on both sides.
+
+Note : the `convertTo` `version` will use the method [node-version-compare](https://www.npmjs.com/package/node-version-compare) on both sides.
 
 The comparaison is done in the order `ctmax > 65000`.
 
