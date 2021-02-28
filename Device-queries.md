@@ -147,3 +147,24 @@ The regex will be compared to the device value with [match](https://www.w3school
     }
 }
 ```
+
+## Special cases
+
+### Empty queries
+
+This query will not match any devices
+```json
+{
+}
+```
+
+### All device query
+
+This query will match all devices
+```json
+{
+    "match": {
+        "device_type": ["groups", "lights", "sensors"]
+    }
+}
+```
