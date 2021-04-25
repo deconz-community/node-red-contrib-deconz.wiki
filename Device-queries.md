@@ -37,6 +37,7 @@ See also [Sub Match](#sub-match).
 * The key can be a path like `state.on`.
 * The value need to be [Strict equality](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality) to be able to match.
 * If the value is an array the value needs to be equal to at least one of the values.
+* Strict equal is used. See also [Complex compare](#complex-compare)
 
 ### Base format
 ```json
@@ -99,7 +100,7 @@ The value can be anything supported by [Date.parse](https://www.w3schools.com/js
     }
 }
 ```
-#### Simple compare
+#### Complex compare
 
 * `convertTo` a value type to convert the value, can be `boolean`, `number`, `bigint`, `float`, `string`, `date`, `version`.
 * `convertLeft` boolean, if you don't want to convert the device value set false. By default : true.
