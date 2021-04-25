@@ -45,7 +45,6 @@ See also [Sub Match](#sub-match).
     "match": {
         "state.on": true,
         "state.alert" : "none",
-        "ctmax" : 65279,
         "type": ["Color temperature light", "Color light"]
     }
 }
@@ -56,25 +55,22 @@ The value can be an object that represent a special condition.
 
 #### Sub Match
 Used to do more complex conditions. The key here is not used and can by anything.
-* `operator` the operator, can be `AND` or `OR`.
-* `conditions` any valid [match object](#advanced-query). Even `sub_match`.
+* `match_method` the operator, can be `AND` or `OR`. If ommited it's `AND`.
+* `match` any valid [match object](#advanced-query). Even an other `match` inside.
 To avoid infinite loops the depth is limited to 10 and will not match any devices if he reaches this limit.
 ```json
 {
     "match_method" : "OR",
     "match":{
         "not_used":{
-            "type":"sub_match",
-            "operator" : "AND",
-            "conditions": {
+            "match_method" : "AND",
+            "match": {
                 "hascolor" : true,
                 "colorcapabilities": 0
             }
         },
         "not_used_again_but_different":{
-            "type":"sub_match",
-            "operator" : "AND",
-            "conditions": {
+            "match": {
                 "type" : "Color temperature light",
                 "swversion" : "2.0.029"
             }
@@ -105,17 +101,20 @@ The value can be anything supported by [Date.parse](https://www.w3schools.com/js
 ```
 #### Simple compare
 
-* `convertTo` a value type to convert the value, can be `boolean`, `number`, `bigint`, `string`, `date`, `version`. By default the value is not converted.
+* `convertTo` a value type to convert the value, can be `boolean`, `number`, `bigint`, `float`, `string`, `date`, `version`.
 * `operator` the operator, can be  `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`.
 * `value` A value to compare to.
 
-Note : the `convertTo` `date` will use the method Date.parse on both sides.
+Note : the `convertTo` will used on both sides.
+Note : You can use `convertLeft` = `false` if you don't want to convert the query value or `convertRight` = `false` if you don't want to convert the device value.
 
-Note : the `convertTo` `version` will use the method [node-version-compare](https://www.npmjs.com/package/node-version-compare) on both sides.
+Note : the `convertTo` `date` will use the method Date.parse.
+
+Note : the `convertTo` `version` will use the method [node-version-compare](https://www.npmjs.com/package/node-version-compare).
 
 Note : Try avoiding the operator `==` and `!=` because this may cause unexpected [type coercion](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness).
 
-The comparaison is done in the order `ctmax > 65000`.
+The comparaison is done in the order `device` `operator` `value`. Ex : `ctmax > 65000`;
 
 ```json
 {
@@ -123,6 +122,7 @@ The comparaison is done in the order `ctmax > 65000`.
         "ctmax":{
             "type":"compare",
             "convertTo": "number",
+            "convertRight": false,
             "operator":">",
             "value":65000
         }
@@ -154,8 +154,7 @@ The regex will be compared to the device value with [match](https://www.w3school
 
 This query will not match any devices
 ```json
-{
-}
+{}
 ```
 
 ### All device query
@@ -163,8 +162,6 @@ This query will not match any devices
 This query will match all devices
 ```json
 {
-    "match": {
-        "device_type": ["groups", "lights", "sensors"]
-    }
+    "match": "all"
 }
 ```
