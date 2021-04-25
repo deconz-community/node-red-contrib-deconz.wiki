@@ -102,7 +102,7 @@ The value can be anything supported by [Date.parse](https://www.w3schools.com/js
 ```
 #### Complex compare
 
-* `convertTo` a value type to convert the value, can be `boolean`, `number`, `bigint`, `float`, `string`, `date`, `version`.
+* `convertTo` a value type to convert the value, can be `boolean`, `number`, `bigint`, `string`, `date`, `version`.
 * `convertLeft` boolean, if you don't want to convert the device value set false. By default : true.
 * `convertRight` boolean, if you don't want to convert the query value set false. By default : false.
 * `operator` the operator, can be  `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`.
