@@ -3,7 +3,13 @@
 # Device queries
 In the nodes you can set a json object or msg object to dynamically select devices.
 
+The root condition of query is `AND`, they need to match all items of the query. 
+
+You need to understand the `JSON` format before using queries. A [Json Array](https://www.javatpoint.com/json-array) is not [Json Object](https://www.javatpoint.com/json-object).
+
 ## Basic query
+In basic query you can only use `device_type`, `device_id`, `uniqueid` to filter devices. They are faster than advanced queries.
+
 ### Get by unique id
 To match this rule the device need to be a `sensors` and have his uniqueid set to `00:11:22:33:44:55:66:77-01-1000`.
 ```json
@@ -27,101 +33,131 @@ This is not recommended because the id can change.
     "device_id": 1
 }
 ```
-## Advanced query
 
-The `match` object is a list of key-value rules to match the device data. If it's an empty object none of the device will match.
+### Other params
+For all other params you need to use an advanced query.
 
-The `match_method` can be `AND` or `OR`. He needs to match all (`AND`) the condition listed in `match` or at least one (`OR`). By default, the value is `AND`.
+## Advanced queries
+An advanced query is made of one or more rules. The default rule `type` is `match`, you can ommit the type definition for them.
+```json
+{
+    "match":{
+        "type":"Color light"
+    }
+}
+```
+
+If you want to set more then one rule you need to put them in an array. A device need to match all rules to be valid. If you want `OR` condition check [Sub Match](#sub-match).
+```json
+[
+    {
+        "type":"match",
+        "match":{
+            "type":"Color light"
+        }
+    },
+    {
+        "type":"match",
+        "match":{
+            "state.on":true
+        }
+    }
+]
+```
+ 
+### Rules
+
+A rule have always a `type`. The possibles values are `match`. :construction:  
+If the `type` is not set, the default `type` is `match`.
+
+#### Match rule
 See also [Sub Match](#sub-match).
 
+* `type` is `match`.
+* `inverted` can be `true` or `false` the result of the rule will be inverted.
+* `method` can be `AND` or `OR`. The method value is not case sensitive.
+  * The methods `&&` and `||` are also valid.
+  * The rule need to match all (`AND`) the condition listed in `match` or at least one (`OR`).
+  * By default, the method is `AND`.
+* `match` rule is a object of key-value rules to match the device data.
+  * A value can be a `boolean`, `number` or `string`.
+  * If the value is an array the value need to be equal to one of the value.
+  * It the value is an object it's a [Complex comparaison](#complex-comparaison).
+
+##### Note about match object
 * The key can be a path like `state.on`.
 * The value need to be [Strict equality](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality) to be able to match.
-* If the value is an array the value needs to be equal to at least one of the values.
-* Strict equal is used. See also [Complex compare](#complex-compare)
+* If the value is an array the device value needs to be equal to at least one of the values.
+* The value can be an array of mixed types of `boolean`, `number`, `string` or `object` for [Complex comparaison](#complex-comparaison).
+* If `match` is equal to `true` all device will be matched.
+* If `match` is equal to `false` or `undefined` none device will be matched.
 
-### Base format
+##### Base format
 ```json
 {
-    "match_method": "AND",
-    "match": {
-        "state.on": true,
-        "state.alert" : "none",
-        "type": ["Color temperature light", "Color light"]
+    "match":{
+        "state.on":true,
+        "state.alert":"none",
+        "mode": 3,
+        "type":[
+            "Color temperature light",
+            "Color light"
+        ]
+    }
+}
+```
+Same query with all options;
+```json
+{
+    "type":"match",
+    "method":"AND",
+    "match":{
+        "state.on":true,
+        "state.alert":"none",
+        "mode": 3,
+        "type":[
+            "Color temperature light",
+            "Color light"
+        ]
     }
 }
 ```
 
-### Complex match
-The value can be an object that represent a special condition.
+##### Object comparaison
+You can set a more advanced comparaison using an object.
 
-#### Sub Match
-Used to do more complex conditions. The key here is not used and can by anything.
-* `match_method` the operator, can be `AND` or `OR`. If ommited it's `AND`.
-* `match` any valid [match object](#advanced-query). Even an other `match` inside.
-To avoid infinite loops the depth is limited to 10 and will not match any devices if he reaches this limit.
-```json
-{
-    "match_method": "OR",
-    "match": {
-        "not_used": {
-            "match_method": "AND",
-            "match": {
-                "hascolor": true,
-                "colorcapabilities": 0
-            }
-        },
-        "not_used_again_but_different": {
-            "match": {
-                "type": "Color temperature light",
-                "swversion" : "2.0.029"
-            }
-        }
-    }
-}
-```
-This will result to `(hascolor === true && colorcapabilities === 0)||(type === "Color temperature light" && swversion === "2.0.029")` in javascript.
+For all object comparaison the `type` can be ommited, and will be detected in this order:
+* If a `value` value is present it's a `complex` comparaison.
+* If a `after` or `before` value is present it's a `date` comparaison.
+* If a `regex` value is present it's a `regex` comparaison.
+* If a `version` value is present it's a `version` comparaison.
 
-#### Date compares
-One of the options can be omitted.
-* `after` the device value should be after or equal to the date set.
-* `before` the device value should be before or equal to the date set.
+For example if you set a `regex` and `version` values, only the `regex` will be used.  
+In case you want to set multiple comparaison on the same value define an array of objects.
 
-If booth settings set, he need to match all.
+###### Complex comparaison
 
-The value can be anything supported by [Date.parse](https://www.w3schools.com/jsref/jsref_parse.asp).
-```json
-{
-    "match": {
-        "lastseen": {
-            "type":"date",
-            "after":"2021-02-27T18:30Z",
-            "before":"2021-02-27T19:30Z"
-        }
-    }
-}
-```
-#### Complex compare
+In case strict compare is not for you, you can define more customizable comparaison.
 
-* `convertTo` a value type to convert the value, can be `boolean`, `number`, `bigint`, `string`, `date`, `version`.
-* `convertLeft` boolean, if you don't want to convert the device value set false. By default : true.
-* `convertRight` boolean, if you don't want to convert the query value set false. By default : false.
-* `operator` the operator, can be  `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`.
-* `value` A value to compare to.
-
-##### Notes
-
-* The `convertTo` will used on left side by default. Check `convertLeft` and `convertRight`.
-* The `convertTo` `date` will use the method Date.parse.
-* The `convertTo` `version` will use the method [node-version-compare](https://www.npmjs.com/package/node-version-compare).
-* Try avoiding the operator `==` and `!=` because this may cause unexpected [type coercion](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness).
+* `type` always `complex`.
+* `convertTo` a value type to convert the value, can be `boolean`, `number`, `string`, `date`. By default do not convert.
+* `convertLeft` boolean, if you want to convert the device value. By default : true.
+* `convertRight` boolean, if you want to convert the query value. By default : false.
+* `operator` the operator, can be  `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`. By default : '==='.
+* `value` a value to compare to.
 
 The comparaison is done in the order `device` `operator` `value`. Ex : `ctmax > 65000`;
 
+###### Notes
+* The `convertTo` will used on left side by default. Check `convertLeft` and `convertRight`.
+* The `convertTo` `date` will use the method Date.parse.
+* Try avoiding the operator `==` and `!=` because this may cause unexpected [type coercion](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness).
+
 ```json
 {
     "match": {
+        "type":"Color temperature light",
         "ctmax": {
-            "type": "compare",
             "convertTo": "number",
             "convertRight": true,
             "operator": ">",
@@ -131,38 +167,135 @@ The comparaison is done in the order `device` `operator` `value`. Ex : `ctmax > 
 }
 ```
 
-#### Regex compares
-The regex will be compared to the device value with [match](https://www.w3schools.com/jsref/jsref_match.asp) method.
+###### Date comparaison
+You can define a special comparaison that compare only dates.
 
-* `regex` can be any value accepted by [RegExp constructor](https://www.w3schools.com/jsref/jsref_regexp_constructor.asp).
-* `flag` will be the second argument of [RegExp constructor](https://www.w3schools.com/jsref/jsref_regexp_constructor.asp).
+* `type` always `date`.
+* `after` the device value should be after or equal to the date set.
+* `before` the device value should be before or equal to the date set.
 
+One of the two date options can be omitted. If booth settings set, he need to match all.  
+The value can be anything supported by [Date.parse](https://www.w3schools.com/jsref/jsref_parse.asp).
 ```json
 {
-    "match": {
-        "modelid": {
-            "type": "regex",
-            "regex": "(.*)bulb E27(.*)",
-            "flag": "g"
+    "match":{
+        "state.on":false,
+        "state.lastupdated":{
+            "type":"date",
+            "after":"1969-07-21T02:56Z",
+            "before":"1972-12-14T12:00Z"
         }
     }
 }
 ```
 
+###### Regex comparaison
+The regex will be compared to the device value with [match](https://www.w3schools.com/jsref/jsref_match.asp) method.
+
+* `type` always `regex`.
+* `regex` can be any value accepted by [RegExp constructor](https://www.w3schools.com/jsref/jsref_regexp_constructor.asp).
+* `flag` will be the second argument of [RegExp constructor](https://www.w3schools.com/jsref/jsref_regexp_constructor.asp).
+```json
+{
+    "match":{
+        "state.on":false,
+        "modelid":{
+            "type":"regex",
+            "regex":"(.*)bulb E27(.*)",
+            "flag":"g"
+        }
+    }
+}
+```
+
+###### Version comparaison
+You can define a special comparaison that compare only [semver](https://semver.org/) versions.  
+This method will use the method [node-version-compare](https://www.npmjs.com/package/node-version-compare).
+
+* `type` always `version`.
+* `operator` the operator, can be  `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`. By default : '==='.
+* `version` a version to compare to.
+```json
+{
+    "match": {
+        "type":"Color temperature light",
+        "swversion": {
+            "type": "version",
+            "operator": ">",
+            "version": "2.0.0"
+        }
+    }
+}
+```
+
+##### Sub Match
+In case you want to do more rules inside a rule you can use an array to define a list of rules instead of a pair key value to check.  
+To avoid infinite loops the depth is limited to 10 and will not match any devices if he reaches this limit.  
+```json
+{
+    "method":"OR",
+    "match":[
+        {
+            "method":"OR",
+            "match":{
+                "state.on":true,
+                "colorcapabilities":0
+            }
+        },
+        {
+            "match":{
+                "type":"Color temperature light",
+                "swversion":"2.0.029"
+            }
+        }
+    ]
+}
+```
+This will result to this code in javascript.
+```javascript
+let result =
+    (
+        device.state.on === true ||
+        device.colorcapabilities === 0
+    ) ||
+    (
+        device.type === "Color temperature light" &&
+        device.swversion === "2.0.029"
+    );
+```
+
+:warning: You cannot mix rules and pair key-value inside the same match definition. It's also not a valid json format.
+```json
+{
+    "method":"OR",
+    "match":[
+        "hascolor": true,
+        {
+            "match":{
+                "type":"Color temperature light",
+                "colorcapabilities":8
+            }
+        }
+    ]
+}
+```
+
 ## Special cases
-
 ### Empty queries
-
-This query will not match any devices
+Theses query will not match any devices.
 ```json
 {}
 ```
-
-### All device query
-
-This query will match all devices
 ```json
 {
-    "match": "all"
+   "match": false
+}
+```
+
+### All device query
+This query will match all devices.
+```json
+{
+    "match": true
 }
 ```
