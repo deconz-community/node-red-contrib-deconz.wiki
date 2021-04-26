@@ -3,51 +3,18 @@
 # Device queries
 In the nodes you can set a json object or msg object to dynamically select devices.
 
-The root condition of query is `AND`, they need to match all items of the query. 
-
 You need to understand the `JSON` format before using queries. A [Json Array](https://www.javatpoint.com/json-array) is not [Json Object](https://www.javatpoint.com/json-object).
 
-## Basic query
-In basic query you can only use `device_type`, `device_id`, `uniqueid` to filter devices. They are faster than advanced queries.
+A query is made of one or more rule.  
+The root condition of query is `AND`, they need to match all rules of the query. 
 
-### Get by unique id
-To match this rule the device need to be a `sensors` and have his uniqueid set to `00:11:22:33:44:55:66:77-01-1000`.
-```json
-{
-    "device_type": "sensors",
-    "uniqueid": "00:11:22:33:44:55:66:77-01-1000"
-}
-```
-The `device_type` can be omitted but in rare cases there can be multiple devices with the same `uniqueid`. See [#77](/deconz-community/node-red-contrib-deconz/issues/77).
-```json
-{
-    "uniqueid": "00:11:22:33:44:55:66:77-01-1000"
-}
-```
-### Get by id
-To match this rule the device, need to be a `sensors` and have his id set to 1.
-This is not recommended because the id can change.
-```json
-{
-    "device_type": "sensors",
-    "device_id": 1
-}
-```
+## Rules
+A rule have always a `type`. The possibles values are `basic`, `match`.
+If the `type` is ommited, and will be detected in this order:
+* If a `device_type`, `device_id` or `uniqueid` value is present it's a `basic` rule.
+* If a `match` value is present it's a `match` rule.
 
-### Other params
-For all other params you need to use an advanced query.
-
-## Advanced queries
-An advanced query is made of one or more rules. The default rule `type` is `match`, you can ommit the type definition for them.
-```json
-{
-    "match":{
-        "type":"Color light"
-    }
-}
-```
-
-If you want to set more then one rule you need to put them in an array. A device need to match all rules to be valid. If you want `OR` condition check [Sub Match](#sub-match).
+If you want to set more than one rule you need to put them in an array. A device need to match all rules to be valid. If you want `OR` condition check [Sub Match](#sub-match).
 ```json
 [
     {
@@ -64,11 +31,51 @@ If you want to set more then one rule you need to put them in an array. A device
     }
 ]
 ```
+
+### Basic rule
+In basic rule you can only use `device_type`, `device_id`, `uniqueid` to filter devices. They are faster than advanced queries.
+
+#### Get by unique id
+To match this rule the device need to be a `sensors` and have his uniqueid set to `00:11:22:33:44:55:66:77-01-1000`.
+```json
+{
+    "type":"basic",
+    "device_type": "sensors",
+    "uniqueid": "00:11:22:33:44:55:66:77-01-1000"
+}
+```
+The `device_type` can be omitted but in rare cases there can be multiple devices with the same `uniqueid`. See [#77](/deconz-community/node-red-contrib-deconz/issues/77).
+```json
+{
+    "uniqueid": "00:11:22:33:44:55:66:77-01-1000"
+}
+```
+#### Get by id
+To match this rule the device, need to be a `sensors` and have his id set to 1.
+This is not recommended because the id can change.
+```json
+{
+    "device_type": "sensors",
+    "device_id": 1
+}
+```
+
+#### Other params
+For all other params you need to use an advanced query.
+
+## Advanced rules
+An advanced rule is made of one or more comparaison.
+```json
+{
+    "type":"match",
+    "match":{
+        "type":"Color light"
+    }
+}
+```
+
  
 ### Rules
-
-A rule have always a `type`. The possibles values are `match`. :construction:  
-If the `type` is not set, the default `type` is `match`.
 
 #### Match rule
 See also [Sub Match](#sub-match).
