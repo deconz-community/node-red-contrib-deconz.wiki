@@ -11,7 +11,7 @@ The root condition of query is `AND`, they need to match all rules of the query.
 ## Rules
 A rule have always a `type`. The possibles values are `basic`, `match`.
 If the `type` is ommited, and will be detected in this order:
-* If a `device_type`, `device_id` or `uniqueid` value is present it's a `basic` rule.
+* If a `device_type`, `device_id`, `device_path` or `uniqueid` value is present it's a `basic` rule.
 * If a `match` value is present it's a `match` rule.
 
 If you want to set more than one rule you need to put them in an array. A device need to match all rules to be valid. If you want `OR` condition check [Sub Match](#sub-match).
@@ -33,7 +33,7 @@ If you want to set more than one rule you need to put them in an array. A device
 ```
 
 ### Basic rule
-In basic rule you can only use `device_type`, `device_id`, `uniqueid` to filter devices. They are faster than advanced queries.
+In basic rule you can only use `device_type`, `device_id`, `device_path`, `uniqueid` to filter devices. They are faster than advanced queries.
 
 #### Get by unique id
 To match this rule the device need to be a `sensors` and have his uniqueid set to `00:11:22:33:44:55:66:77-01-1000`.
@@ -57,6 +57,21 @@ This is not recommended because the id can change.
 {
     "device_type": "sensors",
     "device_id": 1
+}
+```
+
+#### Get by path
+To match this rule the device, need to be a `sensors` and have his id set to 1.
+This is not recommended because the id can change.
+```json
+{
+    "device_path": "sensors/device_id/1"
+}
+```
+To match this rule the device need to be a `sensors` and have his uniqueid set to `00:11:22:33:44:55:66:77-01-1000`.
+```json
+{
+    "device_path": "sensors/uniqueid/00:11:22:33:44:55:66:77-01-1000"
 }
 ```
 
