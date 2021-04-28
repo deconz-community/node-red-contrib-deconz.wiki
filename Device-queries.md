@@ -165,7 +165,8 @@ In case strict compare is not for you, you can define more customizable comparai
 * `convertTo` a value type to convert the value, can be `boolean`, `number`, `string`, `date`. By default do not convert.
 * `convertLeft` boolean, if you want to convert the device value. By default : true.
 * `convertRight` boolean, if you want to convert the query value. By default : false.
-* `operator` the operator, can be  `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`. By default : '==='.
+* `operator` the operator, can be `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`. By default : `==`.
+* `strict` do the comparaison is strict, if yes the value types need be the same, can be `true` or `false`. By default : `false`.
 * `value` a value to compare to.
 
 The comparaison is done in the order `device` `operator` `value`. Ex : `ctmax > 65000`;
@@ -174,6 +175,8 @@ The comparaison is done in the order `device` `operator` `value`. Ex : `ctmax > 
 * The `convertTo` will used on left side by default. Check `convertLeft` and `convertRight`.
 * The `convertTo` `date` will use the method Date.parse.
 * Try avoiding the operator `==` and `!=` because this may cause unexpected [type coercion](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness).
+* The `operator` `===` and `!==` are always strict.
+
 
 ```json
 {
