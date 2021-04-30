@@ -167,7 +167,7 @@ In case strict compare is not for you, you can define more customizable comparai
 * `convertRight` boolean, if you want to convert the query value. By default : false.
 * `operator` the operator, can be `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`. By default : `==`.
 * `strict` do the comparaison is strict, if yes the value types need be the same, can be `true` or `false`. By default : `false`.
-* `value` a value to compare to, can be `boolean`, `number`, `string`, `date` or an `array` of values.
+* `value` a value to compare to, can be `boolean`, `number`, `string`, `date`. It's can also be an `array` of values, see notes.
 
 The comparaison is done in the order `device` `operator` `value`. Ex : `ctmax > 65000`;
 
@@ -176,7 +176,7 @@ The comparaison is done in the order `device` `operator` `value`. Ex : `ctmax > 
 * The `convertTo` `date` will use the method Date.parse.
 * Try avoiding the operator `==` and `!=` because this may cause unexpected [type coercion](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness).
 * The `operator` `===` and `!==` are always strict.
-
+* If the value is an array, each element of the array will converted and tested. To be matched the comparaisons need to be `true` at least one time.
 
 ```json
 {
