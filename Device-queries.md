@@ -167,7 +167,7 @@ In case strict compare is not for you, you can define more customizable comparai
 * `convertRight` boolean, if you want to convert the query value. By default : false.
 * `operator` the operator, can be `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`. By default : `==`.
 * `strict` do the comparaison is strict, if yes the value types need be the same, can be `true` or `false`. By default : `false`.
-* `value` a value to compare to.
+* `value` a value to compare to, can be `boolean`, `number`, `string`, `date` or an `array` of values.
 
 The comparaison is done in the order `device` `operator` `value`. Ex : `ctmax > 65000`;
 
