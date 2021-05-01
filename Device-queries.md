@@ -199,8 +199,11 @@ You can define a special comparaison that compare only dates.
 * `after` the device value should be after or equal to the date set.
 * `before` the device value should be before or equal to the date set.
 
-One of the two date options can be omitted. If booth settings set, he need to match all.  
-The value can be anything supported by [Date.parse](https://www.w3schools.com/jsref/jsref_parse.asp).
+###### Notes
+* One of the two date options can be omitted.
+* If booth settings set, he need to match all.  
+* The value can be anything supported by [Date.parse](https://www.w3schools.com/jsref/jsref_parse.asp) or a valid [Unix timestamp](https://en.wikipedia.org/wiki/Unix_time) number.
+
 ```json
 {
     "match":{
