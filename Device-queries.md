@@ -254,18 +254,24 @@ The regex will be compared to the device value with [match](https://www.w3school
 
 ###### Version comparaison
 You can define a special comparaison that compare only [semver](https://semver.org/) versions.  
-This method will use the method [node-version-compare](https://www.npmjs.com/package/node-version-compare).
+This method will use the method [compare-versions](https://www.npmjs.com/package/compare-versions).
 
 * `type` always `version`.
-* `operator` the operator, can be  `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`. By default : '==='.
-* `version` a version to compare to.
+* `operator` the operator, can be  `===`, `!==`, `==`, `!=`, `>`, `>=`, `<`, `<=`. By default : '>='.
+* `version` a [semver](https://semver.org/) version to compare to.
+
+##### Notes
+* If the version is not valid it's will always return false;
+* Be carefull with big integer version like `123456` because it's superior to `2.0.0`.
+
+Example : get all device with `swversion` superior or equal to 2.0.0
 ```json
 {
     "match": {
         "type":"Color temperature light",
         "swversion": {
             "type": "version",
-            "operator": ">",
+            "operator": ">=",
             "version": "2.0.0"
         }
     }
