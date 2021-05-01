@@ -235,14 +235,17 @@ The regex will be compared to the device value with [match](https://www.w3school
 
 * `type` always `regex`.
 * `regex` can be any value accepted by [RegExp constructor](https://www.w3schools.com/jsref/jsref_regexp_constructor.asp).
-* `flag` will be the second argument of [RegExp constructor](https://www.w3schools.com/jsref/jsref_regexp_constructor.asp).
+  * A `regex` needs to be a `string` otherwise it's will never match.
+  * If the value is empty (`""`) it's will always match.
+  * Don't forget to put `^` and `$` if you want to match the complete value.
+* `flag` will be the second argument of [RegExp constructor](https://www.w3schools.com/jsref/jsref_regexp_constructor.asp). By default 'g'.
 ```json
 {
     "match":{
         "state.on":false,
         "modelid":{
             "type":"regex",
-            "regex":"(.*)bulb E27(.*)",
+            "regex":"^(.*)bulb E27(.*)$",
             "flag":"g"
         }
     }
