@@ -202,17 +202,29 @@ You can define a special comparaison that compare only dates.
 
 ###### Notes
 * One of the two date options can be omitted.
-* If booth settings set, he need to match all.  
-* The value can be anything supported by [Date.parse](https://www.w3schools.com/jsref/jsref_parse.asp) or a valid [Unix timestamp](https://en.wikipedia.org/wiki/Unix_time) number.
+* If booth settings set, he need to match all.
+* If none valid, he return always false.
+* The value can be anything supported by [Date.parse](https://www.w3schools.com/jsref/jsref_parse.asp) or a valid [Unix timestamp](https://en.wikipedia.org/wiki/Unix_time)*1000. It's a number representing the milliseconds elapsed since January 1, 1970, 00:00:00 UTC. It's also can be a value of type `timestamp` from an node-red's input node.
+* If the value is set to undefined it's will be ignored.
 
 ```json
 {
     "match":{
-        "state.on":false,
         "state.lastupdated":{
             "type":"date",
             "after":"1969-07-21T02:56Z",
             "before":"1972-12-14T12:00Z"
+        }
+    }
+}
+```
+Or with JSONata expression: Ex not updated in the last hour.
+```jsonata
+{
+    "match":{
+        "state.lastupdated":{
+            "type":"date",
+            "before":$millis()-60*60*1000
         }
     }
 }
