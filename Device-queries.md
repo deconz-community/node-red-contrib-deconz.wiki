@@ -104,7 +104,7 @@ See also [Sub Match](#sub-match).
   * By default, the method is `AND`.
 * `match` rule is a object of key-value rules to match the device data.
   * A value can be a `boolean`, `number` or `string`.
-  * If the value is an array the value need to be equal to one of the value.
+  * If the value is an array the value need to be strictly equal to one of the value. Theses values can only be `boolean`, `number` or `string`.
   * It the value is an object it's a [Complex comparaison](#complex-comparaison).
 
 ##### Note about match object
