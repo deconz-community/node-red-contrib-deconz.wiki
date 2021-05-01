@@ -89,6 +89,7 @@ An advanced rule is made of one or more comparaison.
 }
 ```
 
+A field name can have a dot notation to go deeper inside data like `state.on`. If the key contain the dot character you need to escape it like this : `name\\.lastname`. Currently you can do deeper inside an array but that my [change](/sindresorhus/dot-prop/pull/82) later.
  
 ### Rules
 
@@ -255,6 +256,10 @@ This method will use the method [node-version-compare](https://www.npmjs.com/pac
     }
 }
 ```
+
+###### Array comparaison
+For now you can't make query on devices values that is array like `devicemembership`. See [#134](/deconz-community/node-red-contrib-deconz/issues/134).
+
 
 ##### Sub Match
 In case you want to do more rules inside a rule you can use an array to define a list of rules instead of a pair key value to check.  
