@@ -52,14 +52,48 @@ Date is also valid for Average /Min/Max.
 The meta property will be always an array with all devices.
 If some devices don’t have all properties the missing one will be skipped for devices that don’t have it.
 
+For examples below the data are:
+
+Device x
+```json
+{"lastupdated":"2021-09-06T15:39:13.168","temperature":2500}
+```
+Device y
+```json
+{"lastupdated":"2021-09-06T15:39:13.168","temperature":3000}
+```
+Device z
+```json
+{"lastupdated":"2021-09-06T15:39:13.168"," humidity":5570}
+```
+
 #### Sum (x+y+z)
-All properties of the devices will be added recursively.
+All properties of the devices will be added individually.
+
+Example results
+```json
+{"temperature":5500,"humidity":5570}
+```
+I know adding temperature don’t make sense but could be useful for power usage.
 
 #### Average (x+y+z)/3
 All properties of the devices will be added recursively and then divided by the amount of device that have that property.
 
+Example results
+```json
+{"temperature":2750,"humidity":5570}
+```
+
 #### Min X+y+Z = y
 The result will be a set of minimal value of each property.
+Example results
+```json
+{"temperature":2500,"humidity":5570}
+```
 
 #### Max X + y + z = X
 The result will be a set of maximal value of each property.
+Example results
+```json
+{"temperature":3000,"humidity":5570}
+```
