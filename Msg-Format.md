@@ -48,7 +48,6 @@ The properties topic, payload_format, payload_raw will be on the msg directly.
 Where is specials format that do simple maths on values.
 The result will be inside the payload with the same structure as the initial payload.
 Only numeric values are kept, the values like “1234” are string and not numeric.
-Date is also valid for Average /Min/Max.
 The meta property will be always an array with all devices.
 If some devices don’t have all properties the missing one will be skipped for devices that don’t have it.
 
