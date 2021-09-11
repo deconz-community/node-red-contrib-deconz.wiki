@@ -20,6 +20,9 @@ Can be ‘__complete__’ if the payload contains all attributes of the device o
 ### payload_raw (Only for input node)
 Contain the raw data sent by deconz that lead to this msg.
 
+### payload_count (Only for get node with maths format) :new:
+Contain the count of devices used to calculate the value for the given attribute.
+
 ### meta
 All attributes of the device that send data
 
